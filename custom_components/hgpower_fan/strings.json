@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up HG Power SX100M / SX150M / SX200M Fan",
+        "description": "Select an **ASK/OOK** `radio_frequency` transmitter entity (e.g. `CC1101 OOK TX`). The RF remote protocol is identical across SX100M (100 mm), SX150M (150 mm), and SX200M (200 mm).",
+        "data": {
+          "model": "Model",
+          "name": "Name",
+          "tx_entity": "ASK/OOK transmitter (radio_frequency)",
+          "frequency_hz": "TX frequency in Hz (crystal offset compensation)",
+          "fan_prefix": "20-bit binary prefix (from your remote)",
+          "pulse_length": "Base pulse length (µs)",
+          "repeats": "Repeats"
+        }
+      }
+    },
+    "error": {
+      "invalid_fan_prefix": "Prefix must contain only `0` and `1`."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure HG Power Fan",
+        "data": {
+          "model": "Model",
+          "tx_entity": "ASK/OOK transmitter (radio_frequency)",
+          "frequency_hz": "TX frequency in Hz",
+          "fan_prefix": "20-bit binary prefix (from your remote)",
+          "pulse_length": "Base pulse length (µs)",
+          "repeats": "Repeats"
+        }
+      }
+    },
+    "error": {
+      "invalid_fan_prefix": "Prefix must contain only `0` and `1`."
+    }
+  }
+}

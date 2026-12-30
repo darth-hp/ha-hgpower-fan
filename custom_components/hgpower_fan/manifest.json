@@ -1,0 +1,13 @@
+{
+  "domain": "hgpower_fan",
+  "name": "HG Power SX100M / SX150M / SX200M Fan",
+  "codeowners": ["@darth-hp"],
+  "config_flow": true,
+  "dependencies": ["radio_frequency"],
+  "documentation": "https://github.com/darth-hp/ha-hgpower-fan",
+  "integration_type": "device",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/darth-hp/ha-hgpower-fan/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

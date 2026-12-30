@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HG Power SX100M / SX150M / SX200M einrichten",
+        "description": "Wähle eine **ASK/OOK**-Sender-Entity (z. B. `CC1101 OOK TX`). Das 433-MHz-Fernbedienungsprotokoll ist bei SX100M (100 mm), SX150M (150 mm) und SX200M (200 mm) identisch.",
+        "data": {
+          "model": "Modell",
+          "name": "Name",
+          "tx_entity": "ASK/OOK Sender (radio_frequency)",
+          "frequency_hz": "TX-Frequenz in Hz (Quarz-Offset hier kompensierbar)",
+          "fan_prefix": "20-Bit Binär-Präfix (deiner Fernbedienung)",
+          "pulse_length": "Basis-Pulsbreite (µs)",
+          "repeats": "Wiederholungen"
+        }
+      }
+    },
+    "error": {
+      "invalid_fan_prefix": "Das Präfix darf nur aus `0` und `1` bestehen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HG Power Lüfter anpassen",
+        "data": {
+          "model": "Modell",
+          "tx_entity": "ASK/OOK Sender (radio_frequency)",
+          "frequency_hz": "TX-Frequenz in Hz",
+          "fan_prefix": "20-Bit Binär-Präfix (deiner Fernbedienung)",
+          "pulse_length": "Basis-Pulsbreite (µs)",
+          "repeats": "Wiederholungen"
+        }
+      }
+    },
+    "error": {
+      "invalid_fan_prefix": "Das Präfix darf nur aus `0` und `1` bestehen."
+    }
+  }
+}

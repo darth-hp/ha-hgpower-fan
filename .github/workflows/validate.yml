@@ -1,0 +1,48 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        run: |
+          git clone --quiet "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+          git fetch --quiet origin "${{ github.ref }}"
+          git checkout --force FETCH_HEAD
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        run: |
+          git clone --quiet "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+          git fetch --quiet origin "${{ github.ref }}"
+          git checkout --force FETCH_HEAD
+      - uses: hacs/action@main
+        with:
+          category: integration
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        run: |
+          git clone --quiet "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+          git fetch --quiet origin "${{ github.ref }}"
+          git checkout --force FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Compile Python sources
+        run: python -m py_compile custom_components/hgpower_fan/*.py tests/test_protocol.py
+      - name: Validate JSON files
+        run: python -c "import json, glob; [json.load(open(p, encoding='utf-8')) for p in glob.glob('**/*.json', recursive=True)]"
